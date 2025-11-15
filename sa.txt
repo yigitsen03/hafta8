@@ -1,0 +1,18 @@
+SELECT        urunler.product_id, urunler.product_name, urunler.brand_id, urunler.category_id, urunler.model_year, urunler.list_price, kategoriler.category_id AS Expr1, kategoriler.category_name
+FROM            urunler INNER JOIN
+                         kategoriler ON kategoriler.category_id = urunler.category_id
+WHERE        (urunler.list_price >
+                             (SELECT        AVG(list_price) AS Expr1
+                               FROM            urunler AS urunler_1))
+ORDER BY urunler.list_price
+
+
+SELECT        stok.store_id, stok.product_id, stok.quantity, magazalar.store_id AS Expr1, magazalar.store_name, magazalar.phone, magazalar.email, magazalar.street, magazalar.city, magazalar.state, magazalar.zip_code
+FROM            stok INNER JOIN
+                         magazalar ON magazalar.store_id = stok.store_id
+
+SELECT        urunler.product_id, urunler.product_name, urunler.brand_id, urunler.category_id, urunler.model_year, urunler.list_price, kategoriler.category_id AS Expr1, kategoriler.category_name
+FROM            urunler INNER JOIN
+                         kategoriler ON kategoriler.category_id = urunler.category_id
+WHERE        (urunler.list_price > 1)
+ORDER BY urunler.list_priceS
